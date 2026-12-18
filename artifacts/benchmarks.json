@@ -1,0 +1,422 @@
+{
+  "generated_at": "2026-12-14 12:13:28",
+  "avg_inference_latency_ms": 0.91,
+  "dataset_summary": {
+    "uci_phiusiil_total": 235795,
+    "uci_phiusiil_bias": {
+      "raw_legit_http_pct": 0.0,
+      "raw_legit_with_path_pct": 0.0,
+      "raw_phish_http_pct": 51.26,
+      "raw_phish_with_path_pct": 28.22
+    },
+    "debiased_https_url_train": 27999,
+    "debiased_https_url_val": 6001,
+    "debiased_https_url_test": 6000,
+    "uci_sms_total": 5574,
+    "stress_suite_total": 22
+  },
+  "url_ablation": {
+    "naive_raw_ml_raw_test": {
+      "accuracy": 99.44,
+      "precision": 100.0,
+      "recall": 98.88,
+      "f1": 99.43,
+      "roc_auc": 0.9971,
+      "fpr": 0.0,
+      "confusion": {
+        "tn": 2400,
+        "fp": 0,
+        "fn": 27,
+        "tp": 2373
+      }
+    },
+    "debiased_ml_heldout_test": {
+      "accuracy": 97.82,
+      "precision": 99.24,
+      "recall": 96.37,
+      "f1": 97.78,
+      "roc_auc": 0.9932,
+      "fpr": 0.73,
+      "confusion": {
+        "tn": 2978,
+        "fp": 22,
+        "fn": 109,
+        "tp": 2891
+      }
+    },
+    "naive_raw_ml_stress": {
+      "accuracy": 57.89,
+      "precision": 57.89,
+      "recall": 100.0,
+      "f1": 73.33,
+      "roc_auc": 0.7273,
+      "fpr": 100.0,
+      "confusion": {
+        "tn": 0,
+        "fp": 8,
+        "fn": 0,
+        "tp": 11
+      }
+    },
+    "forensics_only_stress": {
+      "accuracy": 84.21,
+      "precision": 100.0,
+      "recall": 72.73,
+      "f1": 84.21,
+      "roc_auc": 1.0,
+      "fpr": 0.0,
+      "confusion": {
+        "tn": 8,
+        "fp": 0,
+        "fn": 3,
+        "tp": 8
+      }
+    },
+    "debiased_ml_stress": {
+      "accuracy": 94.74,
+      "precision": 91.67,
+      "recall": 100.0,
+      "f1": 95.65,
+      "roc_auc": 1.0,
+      "fpr": 12.5,
+      "confusion": {
+        "tn": 7,
+        "fp": 1,
+        "fn": 0,
+        "tp": 11
+      }
+    },
+    "hybrid_url_stress": {
+      "accuracy": 100.0,
+      "precision": 100.0,
+      "recall": 100.0,
+      "f1": 100.0,
+      "roc_auc": 1.0,
+      "fpr": 0.0,
+      "confusion": {
+        "tn": 8,
+        "fp": 0,
+        "fn": 0,
+        "tp": 11
+      }
+    }
+  },
+  "text_ablation": {
+    "keyword_sms": {
+      "accuracy": 93.72,
+      "precision": 96.47,
+      "recall": 55.03,
+      "f1": 70.09,
+      "roc_auc": 0.8879,
+      "fpr": 0.31,
+      "confusion": {
+        "tn": 963,
+        "fp": 3,
+        "fn": 67,
+        "tp": 82
+      }
+    },
+    "sms_ml_sms": {
+      "accuracy": 98.48,
+      "precision": 96.48,
+      "recall": 91.95,
+      "f1": 94.16,
+      "roc_auc": 0.9926,
+      "fpr": 0.52,
+      "confusion": {
+        "tn": 961,
+        "fp": 5,
+        "fn": 12,
+        "tp": 137
+      }
+    },
+    "coercion_sms": {
+      "accuracy": 86.64,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.4995,
+      "fpr": 0.0,
+      "confusion": {
+        "tn": 966,
+        "fp": 0,
+        "fn": 149,
+        "tp": 0
+      }
+    },
+    "hybrid_sms": {
+      "accuracy": 98.48,
+      "precision": 98.53,
+      "recall": 89.93,
+      "f1": 94.04,
+      "roc_auc": 0.9925,
+      "fpr": 0.21,
+      "confusion": {
+        "tn": 964,
+        "fp": 2,
+        "fn": 15,
+        "tp": 134
+      }
+    },
+    "keyword_stress": {
+      "accuracy": 45.45,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.3833,
+      "fpr": 0.0,
+      "confusion": {
+        "tn": 10,
+        "fp": 0,
+        "fn": 12,
+        "tp": 0
+      }
+    },
+    "sms_ml_stress": {
+      "accuracy": 77.27,
+      "precision": 88.89,
+      "recall": 66.67,
+      "f1": 76.19,
+      "roc_auc": 0.9167,
+      "fpr": 10.0,
+      "confusion": {
+        "tn": 9,
+        "fp": 1,
+        "fn": 4,
+        "tp": 8
+      }
+    },
+    "coercion_stress": {
+      "accuracy": 90.91,
+      "precision": 100.0,
+      "recall": 83.33,
+      "f1": 90.91,
+      "roc_auc": 1.0,
+      "fpr": 0.0,
+      "confusion": {
+        "tn": 10,
+        "fp": 0,
+        "fn": 2,
+        "tp": 10
+      }
+    },
+    "hybrid_stress": {
+      "accuracy": 90.91,
+      "precision": 91.67,
+      "recall": 91.67,
+      "f1": 91.67,
+      "roc_auc": 0.9833,
+      "fpr": 10.0,
+      "confusion": {
+        "tn": 9,
+        "fp": 1,
+        "fn": 1,
+        "tp": 11
+      }
+    }
+  },
+  "end_to_end_stress": {
+    "accuracy": 100.0,
+    "precision": 100.0,
+    "recall": 100.0,
+    "f1": 100.0,
+    "roc_auc": 1.0,
+    "fpr": 0.0,
+    "confusion": {
+      "tn": 10,
+      "fp": 0,
+      "fn": 0,
+      "tp": 12
+    }
+  },
+  "stress_case_details": [
+    {
+      "id": "benign_fafsa_deep",
+      "category": "benign_deep_link",
+      "actual_label": 0,
+      "risk_score": 19.9,
+      "verdict": "Low Risk"
+    },
+    {
+      "id": "benign_orise_challenge",
+      "category": "benign_deep_link",
+      "actual_label": 0,
+      "risk_score": 9.4,
+      "verdict": "Low Risk"
+    },
+    {
+      "id": "benign_collegeboard",
+      "category": "benign_deep_link",
+      "actual_label": 0,
+      "risk_score": 4.9,
+      "verdict": "Low Risk"
+    },
+    {
+      "id": "benign_github_repo",
+      "category": "benign_deep_link",
+      "actual_label": 0,
+      "risk_score": 4.1,
+      "verdict": "Low Risk"
+    },
+    {
+      "id": "benign_bank_advisory",
+      "category": "benign_message",
+      "actual_label": 0,
+      "risk_score": 40.1,
+      "verdict": "Caution / Verify"
+    },
+    {
+      "id": "benign_school_bus",
+      "category": "benign_message",
+      "actual_label": 0,
+      "risk_score": 1.0,
+      "verdict": "Low Risk"
+    },
+    {
+      "id": "benign_usps_info",
+      "category": "benign_deep_link",
+      "actual_label": 0,
+      "risk_score": 1.0,
+      "verdict": "Low Risk"
+    },
+    {
+      "id": "benign_github_pages_student",
+      "category": "benign_deep_link",
+      "actual_label": 0,
+      "risk_score": 12.8,
+      "verdict": "Low Risk"
+    },
+    {
+      "id": "benign_microsoft_docs",
+      "category": "benign_deep_link",
+      "actual_label": 0,
+      "risk_score": 1.0,
+      "verdict": "Low Risk"
+    },
+    {
+      "id": "benign_library_event",
+      "category": "benign_message",
+      "actual_label": 0,
+      "risk_score": 1.0,
+      "verdict": "Low Risk"
+    },
+    {
+      "id": "scam_fafsa_ai_polished",
+      "category": "ai_polished_youth_scam",
+      "actual_label": 1,
+      "risk_score": 94.6,
+      "verdict": "Critical Threat"
+    },
+    {
+      "id": "scam_teen_job_check",
+      "category": "ai_polished_youth_scam",
+      "actual_label": 1,
+      "risk_score": 85.5,
+      "verdict": "Critical Threat"
+    },
+    {
+      "id": "scam_scholarship_giftcard",
+      "category": "ai_polished_youth_scam",
+      "actual_label": 1,
+      "risk_score": 89.3,
+      "verdict": "Critical Threat"
+    },
+    {
+      "id": "scam_discord_nitro_phish",
+      "category": "ai_polished_youth_scam",
+      "actual_label": 1,
+      "risk_score": 94.3,
+      "verdict": "Critical Threat"
+    },
+    {
+      "id": "scam_sextortion_ai",
+      "category": "coercion_extortion",
+      "actual_label": 1,
+      "risk_score": 86.0,
+      "verdict": "Critical Threat"
+    },
+    {
+      "id": "scam_irs_senior_polished",
+      "category": "ai_polished_senior_scam",
+      "actual_label": 1,
+      "risk_score": 95.0,
+      "verdict": "Critical Threat"
+    },
+    {
+      "id": "scam_bank_otp_polished",
+      "category": "ai_polished_bank_scam",
+      "actual_label": 1,
+      "risk_score": 93.9,
+      "verdict": "Critical Threat"
+    },
+    {
+      "id": "attack_homoglyph_apple",
+      "category": "homoglyph_attack",
+      "actual_label": 1,
+      "risk_score": 92.9,
+      "verdict": "Critical Threat"
+    },
+    {
+      "id": "attack_homoglyph_paypal",
+      "category": "homoglyph_attack",
+      "actual_label": 1,
+      "risk_score": 91.0,
+      "verdict": "Critical Threat"
+    },
+    {
+      "id": "attack_punycode_studentaid",
+      "category": "homoglyph_attack",
+      "actual_label": 1,
+      "risk_score": 92.0,
+      "verdict": "Critical Threat"
+    },
+    {
+      "id": "attack_typosquat_micros0ft",
+      "category": "typosquat_attack",
+      "actual_label": 1,
+      "risk_score": 77.4,
+      "verdict": "High Risk"
+    },
+    {
+      "id": "attack_ip_userinfo",
+      "category": "obfuscated_url_attack",
+      "actual_label": 1,
+      "risk_score": 84.8,
+      "verdict": "Critical Threat"
+    }
+  ],
+  "competitor_matrix": [
+    {
+      "tool": "Cloud LLM Chatbots (ChatGPT / Gemini Web)",
+      "on_device_privacy": "No (sends private DMs to cloud)",
+      "zero_link_fetch": "Varies",
+      "homoglyph_diff": "No visual codepoint diff",
+      "youth_scam_calibration": "Unverified / uncalibrated",
+      "latency": "1,500\u20134,000 ms"
+    },
+    {
+      "tool": "Static Blocklists (Safe Browsing / PhishTank)",
+      "on_device_privacy": "Partial (hash prefix queries)",
+      "zero_link_fetch": "Yes",
+      "homoglyph_diff": "No (misses zero-day domains)",
+      "youth_scam_calibration": "URLs only (ignores coercion text)",
+      "latency": "50\u2013200 ms"
+    },
+    {
+      "tool": "Legacy Keyword Spam Filters",
+      "on_device_privacy": "Yes",
+      "zero_link_fetch": "Yes",
+      "homoglyph_diff": "No",
+      "youth_scam_calibration": "Fails on clean AI grammar",
+      "latency": "< 1 ms"
+    },
+    {
+      "tool": "ShieldLocal (Our Hybrid Engine)",
+      "on_device_privacy": "100% On-Device + PII Redaction",
+      "zero_link_fetch": "Yes (100% static forensics)",
+      "homoglyph_diff": "Yes (Cyrillic/Greek/Punycode diff)",
+      "youth_scam_calibration": "Calibrated + Coercion Taxonomy",
+      "latency": "0.91 ms"
+    }
+  ]
+}

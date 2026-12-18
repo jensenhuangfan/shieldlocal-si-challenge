@@ -1,0 +1,16 @@
+# Python environment & caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# Large raw datasets (reproducible via scripts/fetch_datasets.py)
+data/raw/*
+!data/raw/dataset_manifest.json
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+*.tmp
+*.log

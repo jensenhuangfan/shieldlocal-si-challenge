@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ShieldLocal Extension</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="ext-header">
+    <div>
+      <h1>ShieldLocal</h1>
+      <p class="ext-sub">100% On-Device • Zero Link Fetch</p>
+    </div>
+    <button id="open-dash-btn" class="link-btn" type="button">Dashboard</button>
+  </header>
+
+  <main class="ext-main">
+    <label for="ext-url">URL to Inspect</label>
+    <input id="ext-url" type="text" maxlength="2048" placeholder="Current tab URL or paste suspicious link" spellcheck="false">
+
+    <label for="ext-text">Message Text or Email Headers (optional)</label>
+    <textarea id="ext-text" rows="3" maxlength="16000" placeholder="Paste DM, email, or SMS text"></textarea>
+
+    <div class="ext-actions">
+      <button id="inspect-btn" class="primary-btn" type="button">Inspect Offline</button>
+      <button id="scan-page-btn" class="secondary-btn" type="button">Scan Page Links</button>
+    </div>
+
+    <p id="ext-error" class="ext-error hidden"></p>
+
+    <section id="ext-result" class="ext-result hidden">
+      <div id="ext-verdict-card" class="verdict-card">
+        <strong id="ext-verdict">—</strong>
+        <span id="ext-score" class="score-pill">0%</span>
+      </div>
+      <p id="ext-headline" class="ext-headline"></p>
+      <p id="ext-pii" class="ext-muted"></p>
+      <ul id="ext-flags" class="ext-list"></ul>
+    </section>
+
+    <section id="ext-batch" class="ext-result hidden">
+      <div class="batch-head">
+        <strong id="ext-batch-title">Page Link Scan</strong>
+        <span id="ext-batch-meta" class="ext-muted"></span>
+      </div>
+      <div id="ext-batch-list" class="batch-list"></div>
+    </section>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

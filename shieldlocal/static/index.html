@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShieldLocal — On-Device Phishing &amp; Scam Inspector</title>
+  <link rel="icon" type="image/png" href="/static/favicon.png">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1">
+          <path d="M12 2L4 5v6c0 5.25 3.4 9.74 8 11 4.6-1.26 8-5.75 8-11V5l-8-3z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+      </div>
+      <div>
+        <h1>ShieldLocal</h1>
+        <p class="subtitle">On-Device Phishing, Scam, Email Header &amp; Homoglyph Inspector</p>
+      </div>
+    </div>
+    <div class="status-pills">
+      <span class="pill pill-safe" id="privacy-pill">0 Cloud Calls • Zero Link Fetch</span>
+      <span class="pill pill-info" id="model-pill">Loading Engine...</span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="inspector" type="button">Live Inspector</button>
+    <button class="tab-btn" data-tab="benchmarks" type="button">Validation &amp; Benchmarks</button>
+    <button class="tab-btn" data-tab="architecture" type="button">Safety &amp; SI Architecture</button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: LIVE INSPECTOR -->
+    <section id="tab-inspector" class="tab-panel active">
+      <div class="grid-inspector">
+        <div class="left-col">
+          <div class="card card-glow">
+            <div class="card-header">
+              <h2>Inspect Message, Link, or .eml Email</h2>
+              <span class="badge-note">100% offline • Never opens URLs</span>
+            </div>
+
+            <div class="sample-strip" id="sample-strip">
+              <span class="strip-label">Quick Demo Cases:</span>
+            </div>
+
+            <form id="analyze-form" class="analyze-form">
+              <label for="url-input">Suspicious URL (optional)</label>
+              <input
+                id="url-input"
+                type="text"
+                maxlength="2048"
+                placeholder="e.g., https://аpple.com/verify or https://studentaid-disbursement-portal.web.app/verify"
+                autocomplete="off"
+                spellcheck="false"
+              >
+
+              <div class="label-row">
+                <label for="text-input">Suspicious Message, DM, or Raw Email Headers</label>
+                <label class="file-chip" for="eml-file-input" title="Read a .eml or .txt email file strictly in memory">
+                  Load .eml / .txt
+                  <input id="eml-file-input" type="file" accept=".eml,.txt" class="sr-only">
+                </label>
+              </div>
+              <textarea
+                id="text-input"
+                rows="6"
+                maxlength="16000"
+                placeholder="Paste a suspicious DM, text, or raw email headers (From / Reply-To / Authentication-Results). Personal SSNs, cards, emails, phone numbers, and student IDs are automatically masked locally."
+              ></textarea>
+
+              <div class="form-footer">
+                <label class="checkbox-row">
+                  <input id="local-llm-toggle" type="checkbox">
+                  <span>Optional: Local LLM on 127.0.0.1:1234 (LM Studio)</span>
+                </label>
+                <div class="btn-row">
+                  <button id="clear-btn" class="btn btn-secondary" type="button">Clear</button>
+                  <button id="analyze-btn" class="btn btn-primary" type="submit">Inspect Offline</button>
+                </div>
+              </div>
+              <p id="error-banner" class="error-banner hidden"></p>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Zero-PII Recent Checks</h2>
+              <span class="badge-note">In-memory only • Defanged URLs</span>
+            </div>
+            <div id="history-list" class="history-list">
+              <p class="muted">Run an inspection to build a redacted local session log.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-result" id="result-card">
+          <div class="card-header">
+            <h2>Risk Verdict &amp; Multi-Stage Trace</h2>
+            <div class="header-actions">
+              <span class="pill" id="latency-pill">0.0 ms</span>
+              <span class="pill" id="confidence-pill">Ready</span>
+            </div>
+          </div>
+
+          <div class="pipeline-bar" id="pipeline-bar">
+            <div class="pipe-step" data-step="1"><span>1</span> PII Scrub</div>
+            <div class="pipe-step" data-step="2"><span>2</span> Static Forensics</div>
+            <div class="pipe-step" data-step="3"><span>3</span> De-Biased ML</div>
+            <div class="pipe-step" data-step="4"><span>4</span> Safe Playbook</div>
+          </div>
+
+          <div id="empty-state" class="empty-state">
+            <p>Choose a <strong>Quick Demo Case</strong> or paste any link, message, or <code>.eml</code> header on the left.</p>
+            <p class="muted">ShieldLocal compares its hybrid score against legacy baselines in real time without transmitting data or fetching suspicious URLs.</p>
+          </div>
+
+          <div id="result-content" class="hidden">
+            <div class="verdict-box" id="verdict-box">
+              <div class="verdict-text">
+                <div class="verdict-label" id="verdict-label">—</div>
+                <div class="verdict-sub" id="playbook-headline">—</div>
+                <div class="defanged-row hidden" id="defanged-row">
+                  <span class="defang-tag">Safe Defanged Link:</span>
+                  <code id="defanged-url-text"></code>
+                </div>
+              </div>
+              <div class="gauge-wrap" aria-label="Risk score gauge">
+                <svg class="gauge-svg" viewBox="0 0 120 120" width="112" height="112">
+                  <circle class="gauge-track" cx="60" cy="60" r="48" />
+                  <circle class="gauge-arc" id="gauge-arc" cx="60" cy="60" r="48" />
+                </svg>
+                <div class="gauge-center">
+                  <span id="score-circle">0%</span>
+                  <small>RISK</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="channel-grid">
+              <div class="channel-item">
+                <span class="channel-name">De-Biased URL ML</span>
+                <div class="meter"><div class="meter-fill" id="bar-url-ml"></div></div>
+                <span class="channel-val" id="val-url-ml">0%</span>
+              </div>
+              <div class="channel-item">
+                <span class="channel-name">Static URL Forensics</span>
+                <div class="meter"><div class="meter-fill" id="bar-url-forensic"></div></div>
+                <span class="channel-val" id="val-url-forensic">0%</span>
+              </div>
+              <div class="channel-item">
+                <span class="channel-name">Text NLP Model</span>
+                <div class="meter"><div class="meter-fill" id="bar-text-ml"></div></div>
+                <span class="channel-val" id="val-text-ml">0%</span>
+              </div>
+              <div class="channel-item">
+                <span class="channel-name">Coercion Vectors</span>
+                <div class="meter"><div class="meter-fill" id="bar-coercion"></div></div>
+                <span class="channel-val" id="val-coercion">0%</span>
+              </div>
+            </div>
+
+            <!-- LIVE BASELINE COMPARISON LAB -->
+            <div class="section-block">
+              <div class="section-title-row">
+                <h3>Live Baseline vs. ShieldLocal Evasion Lab</h3>
+                <span class="badge-note">Real models executed live on your input</span>
+              </div>
+              <div class="baseline-grid" id="baseline-grid"></div>
+            </div>
+
+            <!-- FAKE VS REAL DOMAIN COMPARATOR -->
+            <div class="section-block hidden" id="comparator-section">
+              <h3>Lookalike vs. Official Domain Comparator</h3>
+              <div class="comparator-grid" id="comparator-grid"></div>
+            </div>
+
+            <!-- EMAIL HEADER FORENSICS -->
+            <div class="section-block hidden" id="email-section">
+              <h3>Email Header &amp; Authentication Forensics</h3>
+              <div id="email-details"></div>
+            </div>
+
+            <div class="section-block" id="pii-section">
+              <h3>On-Device PII Redaction</h3>
+              <p id="pii-summary" class="muted"></p>
+              <div id="masked-text-view" class="highlighted-text"></div>
+            </div>
+
+            <div class="section-block" id="url-forensics-section">
+              <h3>Static URL &amp; Homoglyph Forensics</h3>
+              <div id="url-forensics-list"></div>
+            </div>
+
+            <div class="section-block" id="coercion-section">
+              <h3>Detected Manipulation &amp; ML Drivers</h3>
+              <ul id="coercion-reasons" class="clean-list"></ul>
+              <div id="token-chips" class="chip-wrap"></div>
+            </div>
+
+            <div class="section-block">
+              <div class="section-title-row">
+                <h3>Recommended Safe Actions</h3>
+                <button id="copy-report-btn" class="btn btn-mini" type="button">Copy Safe Summary</button>
+              </div>
+              <ul id="action-list" class="clean-list"></ul>
+              <p id="guardrail-note" class="guardrail-note"></p>
+              <p id="local-llm-note" class="muted hidden"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: BENCHMARKS -->
+    <section id="tab-benchmarks" class="tab-panel">
+      <div class="kpi-row" id="benchmark-kpis"></div>
+
+      <div class="card">
+        <h2>Discovery: UCI PhiUSIIL Shortcut Bias &amp; De-Biasing Impact</h2>
+        <p class="muted" id="bias-narrative"></p>
+        <div class="chart-frame">
+          <img class="zoomable-chart" src="/static/charts/chart_bias_discovery.png" alt="UCI PhiUSIIL shortcut bias vs ShieldLocal de-biased engine">
+        </div>
+        <p class="zoom-hint">Click any chart to enlarge</p>
+      </div>
+
+      <div class="grid-two">
+        <div class="card">
+          <h2>Ablation: Baselines vs. ShieldLocal Hybrid</h2>
+          <div class="chart-frame">
+            <img class="zoomable-chart" src="/static/charts/chart_ablation_f1.png" alt="Ablation chart comparing baseline models to ShieldLocal hybrid">
+          </div>
+        </div>
+        <div class="card">
+          <h2>Held-Out ROC Curve &amp; Stress Confusion Matrix</h2>
+          <div class="chart-frame">
+            <img class="zoomable-chart" src="/static/charts/chart_confusion_roc.png" alt="ROC Curve and Stress Confusion Matrix">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Comparison Against Existing Tools</h2>
+        <div class="table-wrap">
+          <table class="data-table" id="competitor-table">
+            <thead>
+              <tr>
+                <th>System</th>
+                <th>On-Device Privacy</th>
+                <th>Zero Link Fetch</th>
+                <th>Homoglyph Visual Diff</th>
+                <th>Youth/Coercion Calibration</th>
+                <th>Latency</th>
+              </tr>
+            </thead>
+            <tbody id="competitor-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>22-Case Held-Out Stress Suite Breakdown</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Scenario ID</th>
+                <th>Category</th>
+                <th>Ground Truth</th>
+                <th>ShieldLocal Score</th>
+                <th>Verdict</th>
+              </tr>
+            </thead>
+            <tbody id="stress-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ARCHITECTURE & CHALLENGE TRANSPARENCY -->
+    <section id="tab-architecture" class="tab-panel">
+      <div class="grid-two">
+        <div class="card">
+          <h2>How ShieldLocal Protects Users Safely</h2>
+          <ul class="clean-list">
+            <li><strong>Zero-Cloud Telemetry:</strong> All ML inference, email header checks, URL forensics, and PII masking execute locally on <code>127.0.0.1</code>.</li>
+            <li><strong>Zero-Fetch Link Inspection:</strong> Never sends DNS or HTTP requests to inspected URLs, blocking tracking pixels and drive-by payloads.</li>
+            <li><strong>Automatic PII Redaction:</strong> SSNs, Luhn-checked payment cards, phone numbers, email addresses, and student IDs are scrubbed locally before logging.</li>
+            <li><strong>Zero Unsafe Deserialization:</strong> Trained TF-IDF vocabularies, bounded z-score scalers, and calibrated weights serialize purely to JSON.</li>
+            <li><strong>Strict Browser &amp; Server Hardening:</strong> Enforces CSP <code>default-src 'self'</code>, <code>X-Frame-Options: DENY</code>, origin + header verification, and zero <code>innerHTML</code>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>Challenge Disclosure &amp; Reproducibility</h2>
+          <ul class="clean-list">
+            <li><strong>Public Datasets Used:</strong> UCI ML Repository #967 (PhiUSIIL Phishing URL Dataset, 235,795 URLs) and UCI ML Repository #228 (SMS Spam Collection, 5,574 messages), plus a held-out 22-case Youth/Adversarial Stress Suite.</li>
+            <li><strong>Core SI Techniques:</strong> De-biased character/word n-gram TF-IDF + calibrated logistic fusion, Damerau-Levenshtein typosquatting, Unicode confusable diffing, RFC-5322 email header forensics, and 6-vector coercion taxonomy.</li>
+            <li><strong>Chrome Extension:</strong> Manifest V3 with <code>activeTab</code>, <code>contextMenus</code>, <code>storage</code>, and <code>scripting</code> (no <code>&lt;all_urls&gt;</code>) for single-link, text, and full-page link scans on <code>127.0.0.1:8765</code>.</li>
+            <li><strong>SI Tools Disclosure:</strong> Remember to cite all SI assistants, UCI datasets, and open-source Python libraries in your Challenge PDF.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CHART ZOOM MODAL -->
+  <div id="chart-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Enlarged benchmark chart">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <span id="modal-title">Chart Preview</span>
+        <button id="modal-close-btn" class="btn btn-secondary btn-mini" type="button">Close (Esc)</button>
+      </div>
+      <img id="modal-img" src="" alt="Enlarged chart">
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
